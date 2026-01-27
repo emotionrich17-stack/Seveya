@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* OM Monastery Minimalism Theme */
+    --background: 40 24% 93%; /* #F4F1EA warm parchment */
+    --background-secondary: 36 20% 88%; /* #E9E2D7 deeper paper */
+    --foreground: 24 14% 15%; /* #2A2320 ink */
+    --foreground-muted: 24 10% 43%; /* #7A6B60 muted ink */
+    --accent: 15 58% 50%; /* #C75D3A burnt sienna */
+    --accent-hover: 15 58% 45%;
+    
+    --card: 40 24% 93%;
+    --card-foreground: 24 14% 15%;
+    --popover: 40 24% 93%;
+    --popover-foreground: 24 14% 15%;
+    --primary: 15 58% 50%;
+    --primary-foreground: 40 24% 96%;
+    --secondary: 36 20% 88%;
+    --secondary-foreground: 24 14% 15%;
+    --muted: 36 20% 88%;
+    --muted-foreground: 24 10% 43%;
+    --border: 24 14% 15% / 0.18;
+    --input: 36 20% 88%;
+    --ring: 15 58% 50%;
+    --radius: 0px;
+  }
+
+  .dark {
+    --background: 24 10% 12%; /* charcoal for night mode */
+    --background-secondary: 24 10% 15%;
+    --foreground: 36 20% 88%; /* saffron-tinted light */
+    --foreground-muted: 36 15% 60%;
+    --accent: 15 58% 55%; /* vermillion */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  /* Paper grain overlay */
+  .paper-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  /* Ink wash blob styling */
+  .ink-blob {
+    pointer-events: none;
+    filter: grayscale(30%) sepia(25%) contrast(1.05);
+  }
+  
+  /* Sepia image treatment */
+  .sepia-grade {
+    filter: grayscale(30%) sepia(25%) contrast(1.05) brightness(1.02);
+  }
+  
+  /* Accent underline bar */
+  .accent-bar {
+    height: clamp(8px, 1vw, 14px);
+    background-color: hsl(var(--accent));
+    transform-origin: left;
+  }
+  
+  /* Mono label styling */
+  .mono-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: hsl(var(--foreground-muted));
+  }
+  
+  /* Button styles */
+  .btn-primary {
+    @apply px-6 py-3 bg-[#C75D3A] text-white font-sans text-sm tracking-wide transition-all duration-300;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-[#B54D2A];
+    transform: translateY(-1px);
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 border border-[#2A2320]/30 text-[#2A2320] font-sans text-sm tracking-wide transition-all duration-300;
+  }
+  
+  .btn-secondary:hover {
+    @apply border-[#C75D3A] text-[#C75D3A];
+  }
+  
+  /* Form input styling */
+  .input-om {
+    @apply w-full px-4 py-3 bg-transparent border border-[#2A2320]/20 text-[#2A2320] font-sans text-sm;
+    @apply placeholder:text-[#7A6B60]/60;
+    @apply focus:outline-none focus:border-[#C75D3A];
+    @apply transition-colors duration-300;
+  }
+  
+  /* Card styling */
+  .card-om {
+    @apply bg-[#F4F1EA] border border-[#2A2320]/10 p-6;
+    @apply transition-all duration-300;
+  }
+  
+  .card-om:hover {
+    @apply border-[#C75D3A]/30;
+    transform: translateY(-2px);
+  }
+  
+  /* Rule/line styling */
+  .rule {
+    height: 1px;
+    background-color: rgba(42, 35, 32, 0.18);
+  }
+  
+  /* Scene container */
+  .scene {
+    @apply relative w-screen h-screen overflow-hidden;
+    background-color: #F4F1EA;
+  }
+  
+  /* Pinned scene base */
+  .scene-pinned {
+    @apply scene;
+    position: relative;
+  }
+  
+  /* Typography sizes */
+  .h1-om {
+    font-size: clamp(44px, 5.2vw, 78px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+  
+  .h2-om {
+    font-size: clamp(34px, 3.6vw, 56px);
+    line-height: 1.0;
+  }
+  
+  .body-om {
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.65;
+  }
+  
+  /* Mood card */
+  .mood-card {
+    @apply bg-[#F4F1EA] border border-[#2A2320]/10 p-6 flex flex-col;
+    @apply transition-all duration-500;
+  }
+  
+  .mood-card:hover {
+    @apply border-[#C75D3A]/40;
+    transform: translateY(-4px);
+  }
+  
+  /* Helpful symbol */
+  .helpful-symbol {
+    @apply text-[#C75D3A] text-2xl;
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .will-change-transform {
+    will-change: transform;
+  }
+  
+  .will-change-opacity {
+    will-change: opacity;
+  }
+  
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
